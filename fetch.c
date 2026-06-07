@@ -5,7 +5,13 @@
 #include <sys/utsname.h>
 #include <sys/sysinfo.h>
 
-#define SEPARATOR "\x1b[94m | \x1b[0m"
+#define CYAN  "\x1b[94m"
+#define GREEN "\x1b[32m"
+#define RED   "\x1b[31m"
+#define BLUE  "\x1b[34m"
+#define RESET "\x1b[0m"
+
+#define SEPARATOR CYAN " | " RESET
 #define SIZE 256
 
 static void get_hostname(char * dest) {
@@ -91,7 +97,7 @@ int main() {
 	get_uptime(uptime);
 	get_shell(shell);
 
-	printf("    \x1b[32m%s\x1b[31m@\x1b[34m%s\x1b[0m" SEPARATOR "%s Linux" SEPARATOR "%s" SEPARATOR "%s\n", username, hostname, kernel, shell, uptime);
+	printf("    " GREEN "%s" RED "@" BLUE "%s" RESET SEPARATOR "%s Linux" SEPARATOR "%s" SEPARATOR "%s\n", username, hostname, kernel, shell, uptime);
 
 	return 0;
 }
